@@ -1,178 +1,429 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CyberLeafy</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
-  <<link rel="stylesheet" href="./style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aditya Jaiswal — CyberLeafy · Software Developer</title>
+<meta name="description" content="Aditya Jaiswal (CyberLeafy): software developer building backend systems, APIs, mobile apps and open-source tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f6f1;--ink:#111;--mute:#5e5e57;--lime:#d4ff3a;--card:#fff;--line:#111}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.mono{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.star{background:var(--lime);color:var(--ink);border-radius:50%;display:inline-grid;place-items:center;width:1.1em;height:1.1em;font-size:.8em}
+#prog{position:fixed;top:0;left:0;height:5px;width:0;background:var(--lime);border-bottom:2px solid var(--ink);z-index:50}
+header.top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:2px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.bar{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-weight:900;font-size:1.3rem;letter-spacing:-.05em;text-decoration:none}
+nav a{margin-left:20px;font-weight:600;font-size:.92rem;text-decoration:none}
+nav a:hover{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:4px}
+.ticker{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0}
+.ticker div{display:inline-block;animation:slide 40s linear infinite}
+.ticker span{margin-right:44px}.ticker b{color:var(--lime)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;padding:64px 0 72px;align-items:center}
+h1{font-size:clamp(3.4rem,9.5vw,8rem);font-weight:850;line-height:.98;letter-spacing:-.06em}
+.badge{display:inline-flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:99px;padding:5px 14px;margin-bottom:22px;background:var(--card)}
+.badge i{width:9px;height:9px;border-radius:50%;background:#2bd45a;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.roles{display:flex;gap:14px;align-items:center;margin:26px 0 14px;flex-wrap:wrap}
+.role{background:var(--lime);border:2px solid var(--line);border-radius:99px;padding:6px 18px;font-weight:800;font-size:1.25rem;transition:opacity .25s}
+.pause{all:unset;cursor:pointer;font-weight:600;font-size:.85rem;border-bottom:2px solid var(--ink)}
+.pause:focus-visible{outline:3px solid var(--ink)}
+.lead{max-width:46ch;color:var(--mute);font-size:1.15rem;margin:6px 0 22px}
+.btn{display:inline-block;padding:15px 28px;border:2px solid var(--line);border-radius:99px;background:var(--lime);font-weight:800;text-decoration:none;box-shadow:4px 4px 0 var(--line);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:4px 4px 0 var(--lime)}
+.btn+.btn{margin-left:10px}
+.big{border-block:2px solid var(--line);background:var(--lime);overflow:hidden;white-space:nowrap;font-size:clamp(3rem,8vw,6.5rem);font-weight:900;letter-spacing:-.06em;line-height:1.1;padding:6px 0}
+.big div{display:inline-block;animation:slide 30s linear infinite reverse}
+section{padding:96px 0}
+h2{font-size:clamp(2.4rem,6.4vw,5rem);font-weight:850;line-height:1;letter-spacing:-.06em;margin:14px 0 18px}
+.sub{color:var(--mute);max-width:54ch;font-size:1.1rem}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.facts{border:2px solid var(--line);border-radius:22px;background:var(--card);box-shadow:8px 8px 0 var(--line);overflow:hidden}
+.facts .head{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:2px solid var(--line);background:var(--lime)}
+.facts dl{padding:8px 22px 18px}
+.facts div.r{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1.5px dashed var(--line)}
+.facts div.r:last-child{border:0}.facts dt{color:var(--mute)}.facts dd{font-weight:700;text-align:right}
+.quote{margin-top:28px;border-left:6px solid var(--lime);padding-left:18px;font-size:1.4rem;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+/* about reveal */
+.rv{opacity:0;transform:translateX(-46px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.9,.3,1.15);transition-delay:calc(var(--d,0)*130ms)}
+.rv.fromr{transform:translateX(70px)}
+.facts.rv{transform:translateY(46px) scale(.95)}
+.in .rv{opacity:1;transform:none}
+.facts .r{position:relative}
+.facts .r dt,.facts .r dd{position:relative;z-index:1}
+.facts .r::before{content:"";position:absolute;inset:3px -10px;background:var(--lime);border-radius:8px;transform:scaleX(0);transform-origin:left}
+.in .facts .r::before{animation:sweep 1s ease both;animation-delay:calc(var(--d,0)*130ms + .35s)}
+@keyframes sweep{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+.in .facts .head{animation:drop .7s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:.3s}
+@keyframes drop{from{transform:translateY(-100%)}}
+@media(prefers-reduced-motion:reduce){.rv,.rv.fromr,.facts.rv{opacity:1;transform:none}}
+/* journey */
+.journey{height:520vh;padding:0;background:var(--ink);color:#fff;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:84px 28px 24px;max-width:1240px;margin:0 auto}
+.jhead h2{font-size:clamp(2rem,5vw,4rem);margin:6px 0 0;max-width:none}
+.map{position:relative;min-height:0}
+.map svg{width:100%;height:100%;display:block;overflow:visible}
+.track{stroke:#3a3a36;stroke-width:6;fill:none;stroke-linecap:round;stroke-dasharray:2 14}
+.trail{stroke:var(--lime);stroke-width:7;fill:none;stroke-linecap:round}
+.stop{fill:var(--ink);stroke:#555;stroke-width:4;transition:fill .3s,stroke .3s}
+.stop.on{fill:var(--lime);stroke:var(--lime)}
+.stoplabel{fill:#8d8d84;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.stoplabel.on{fill:#fff}
+.mark{fill:var(--lime)}.marktxt{font-size:15px;font-weight:900;text-anchor:middle;dominant-baseline:central;fill:#111}
+.panel{border:2px solid var(--lime);border-radius:24px;padding:22px 26px;background:#1a1a17;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;min-height:132px;transition:opacity .25s}
+.panel .num{font-size:3.6rem;font-weight:900;letter-spacing:-.07em;color:var(--lime);line-height:1}
+.panel h3{font-size:1.5rem;letter-spacing:-.04em}
+.panel p{color:#c9c9c0;margin-top:2px;max-width:62ch}
+.panel a{color:var(--ink);background:var(--lime);border-radius:99px;padding:10px 20px;font-weight:800;text-decoration:none;white-space:nowrap}
+.panel a[hidden]{display:none}
+.hint{position:absolute;right:0;bottom:6px;color:#8d8d84}
+/* portrait with flowers */
+.portrait{aspect-ratio:4/5;border:2px solid var(--line);border-radius:30px;background:var(--lime);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:54px 18px 16px}
+.portrait::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.55),transparent 62%)}
+.sticker{position:absolute;top:18px;right:18px;background:var(--ink);color:var(--lime);border-radius:99px;padding:6px 14px;transform:rotate(6deg);z-index:2}
+.fname{position:absolute;top:20px;left:20px;z-index:2}
+#flower{position:relative;width:min(78%,300px);flex:1;min-height:0;transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite}
+#flower svg{width:100%;height:100%;overflow:visible}
+#flower.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.4),sway 4.5s ease-in-out .55s infinite}
+@keyframes sway{50%{transform:rotate(3.5deg)}0%,100%{transform:rotate(-3.5deg)}}
+@keyframes pop{from{transform:scale(.3) rotate(-30deg);opacity:0}}
+.ftabs{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 12px}
+.ftabs button{all:unset;cursor:pointer;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:3px 12px;font-weight:700;font-size:.78rem}
+.ftabs button[aria-pressed=true]{background:var(--ink);color:var(--lime)}
+.ftabs button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.portrait .cap{position:relative;z-index:2;width:100%;display:flex;justify-content:space-between}
+/* photo frame: taped polaroid on a stack */
+.frame{position:relative;flex:1;min-height:0;aspect-ratio:4/5.1;max-width:78%;margin:12px 0 6px;transform:rotate(-3deg);transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}
+.frame:hover{transform:rotate(0) scale(1.03)}
+.frame::before,.frame::after{content:"";position:absolute;inset:0;border:3px solid var(--ink);border-radius:12px;background:#fff}
+.frame::before{transform:rotate(7deg);background:var(--ink)}
+.frame::after{transform:rotate(3.5deg);background:#f1ffb8}
+.photo{position:absolute;inset:0;z-index:1;background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:6px 8px 0 rgba(0,0,0,.25)}
+.photo::before{content:"";position:absolute;top:-15px;left:50%;width:34%;height:28px;margin-left:-17%;transform:rotate(-5deg);background:rgba(212,255,58,.88);border:2px solid var(--ink);z-index:3}
+.photo::after{content:"✦ Aditya Jaiswal ✦";position:absolute;left:50%;bottom:10px;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;padding:0 12px;font-family:Caveat,cursive;font-weight:700;font-size:1.9rem;line-height:1.2;letter-spacing:.01em;background:linear-gradient(transparent 52%,var(--lime) 52% 92%,transparent 92%);z-index:2}
+.photo img{position:absolute;left:12px;top:12px;width:calc(100% - 24px);height:calc(100% - 66px);object-fit:cover;display:block;border:2px solid var(--ink);border-radius:4px}
+.photo.empty img{display:none}
+.emptymsg{display:none;position:absolute;left:12px;top:12px;right:12px;bottom:54px;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:14px;cursor:pointer;font-size:.8rem;border:2px solid var(--ink);border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 12px,#f0f7d0 12px 24px)}
+.photo.empty .emptymsg{display:flex}
+.emptymsg b{font-size:1.05rem;font-weight:900;letter-spacing:-.03em}
+.emptymsg code{background:var(--lime);padding:0 5px;border-radius:4px}
+.pv{margin-top:8px;border:2px solid var(--ink);border-radius:99px;padding:4px 14px;font-weight:800;background:var(--lime)}
+.fl{position:absolute;z-index:2;pointer-events:none;animation:sway 4.5s ease-in-out infinite}
+.fl.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.4),sway 4.5s ease-in-out .55s infinite}
+.fl svg{width:100%;height:100%;overflow:visible}
+.fl.a{width:24%;aspect-ratio:1;top:-4%;left:-12%;z-index:4}
+.fl.b{width:28%;aspect-ratio:1;bottom:-5%;right:-13%;animation-delay:-1.5s;z-index:4}
+.fl.c{width:17%;aspect-ratio:1;bottom:14%;left:-10%;animation-delay:-3s;z-index:4}
+/* project deck */
+.deck{padding-bottom:40px}
+.pc{position:sticky;top:calc(86px + var(--i)*22px);margin-bottom:46px;border:2px solid var(--line);border-radius:30px;background:var(--card);display:grid;grid-template-columns:1fr 1.05fr;min-height:430px;overflow:hidden;transform-origin:50% 0;box-shadow:0 -10px 30px rgba(0,0,0,.08);will-change:transform}
+.pc .info{padding:34px;display:flex;flex-direction:column}
+.pc .info h3{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.06em;line-height:1;margin:10px 0 12px}
+.pc .info p{color:var(--mute);margin-bottom:14px}
+.pc .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.pc .tags span{border:1.5px solid var(--line);border-radius:99px;padding:2px 12px;font-size:.8rem;font-weight:600}
+.pc .links{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.pc .links a{border:2px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:800;font-size:.9rem;text-decoration:none;background:var(--lime);transition:transform .15s}
+.pc .links a:hover{transform:translateY(-3px)}
+.pc .links a.alt{background:var(--card)}
+.vis{border-left:2px solid var(--line);display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
+.v1{background:var(--lime)}.v2{background:#c9e6ff}.v3{background:#ffe9a6}
+.term{width:min(92%,420px);background:var(--ink);color:#e9ffb0;border-radius:14px;border:2px solid var(--line);font:600 .92rem/1.9 ui-monospace,Menlo,Consolas,monospace;padding:16px 18px;box-shadow:6px 6px 0 var(--line)}
+.term .dots{display:flex;gap:6px;margin-bottom:8px}.term .dots i{width:10px;height:10px;border-radius:50%;background:#555}.term .dots i:first-child{background:var(--lime)}
+.tl{overflow:hidden;white-space:nowrap;width:0;border-right:2px solid var(--lime)}
+.tl.l1{animation:ta 9s steps(20) infinite}.tl.l2{animation:tb 9s steps(14) infinite}.tl.l3{animation:tc 9s steps(29) infinite}
+@keyframes ta{0%{width:0}14%,92%{width:22ch;border-color:transparent}100%{width:0}}
+@keyframes tb{0%,18%{width:0}30%,92%{width:16ch;border-color:transparent}100%{width:0}}
+@keyframes tc{0%,36%{width:0}52%,92%{width:29ch}100%{width:0}}
+.phone{width:210px;aspect-ratio:9/17;border:3px solid var(--line);border-radius:30px;background:#fff;padding:14px 12px;box-shadow:6px 6px 0 var(--line);display:flex;flex-direction:column;gap:10px}
+.phone .h{font-weight:900;font-size:.8rem;letter-spacing:-.02em}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:1}
+.tiles i{border:2px solid var(--line);border-radius:8px;background:var(--c);animation:sort 6s ease-in-out infinite}
+@keyframes sort{0%,12%{transform:translate(var(--x),var(--y)) rotate(var(--r))}42%,82%{transform:none}100%{transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+.phone .lab{display:flex;justify-content:space-between;font-size:.62rem;font-weight:800}
+.dash{width:min(92%,380px);background:#fff;border:2px solid var(--line);border-radius:16px;box-shadow:6px 6px 0 var(--line);padding:16px}
+.roles2{display:flex;gap:8px;margin-bottom:14px}
+.roles2 span{border:2px solid var(--line);border-radius:99px;padding:3px 14px;font-weight:800;font-size:.8rem}
+.roles2 span:first-child{animation:r1 6s steps(1) infinite}.roles2 span:last-child{animation:r2 6s steps(1) infinite}
+@keyframes r1{0%{background:var(--ink);color:#fff}50%{background:#fff;color:var(--ink)}}
+@keyframes r2{0%{background:#fff;color:var(--ink)}50%{background:var(--ink);color:#fff}}
+.mbars{display:flex;align-items:flex-end;gap:8px;height:120px;border-bottom:2px solid var(--line)}
+.mbars i{flex:1;background:var(--lime);border:2px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;animation:grow 3.6s ease-in-out infinite alternate;height:var(--h)}
+@keyframes grow{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.mbars i{transform-origin:bottom}
+.dash small{display:flex;justify-content:space-between;margin-top:8px;font-weight:700}
+/* how I build */
+.stats4{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);margin:34px 0}
+.stats4 div{padding:22px;border-right:2px solid var(--line)}.stats4 div:last-child{border:0}
+.stats4 b{display:block;font-size:3.2rem;font-weight:900;letter-spacing:-.07em;line-height:1}
+.stats4 span{color:var(--mute);font-size:.92rem}
+.lanes{display:grid;gap:14px;margin-bottom:40px}
+.lane{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid var(--line);border-radius:20px;padding:16px;background:var(--card)}
+.lane .tag{font-weight:800;margin-right:6px;min-width:70px}
+.node{border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700;font-size:.9rem;background:#fff;transition:background .3s,transform .3s}
+.node.on{background:var(--lime);transform:translateY(-4px);box-shadow:0 4px 0 var(--line)}
+.arr{font-weight:900}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why div{border:2px solid var(--line);border-radius:22px;padding:24px;background:var(--card)}
+.why h3{font-size:1.35rem;letter-spacing:-.04em;margin:8px 0}
+.why p{color:var(--mute);font-size:.96rem}
+.explore{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.explore span.p{border:2px solid var(--line);border-radius:99px;padding:6px 16px;background:var(--lime);font-weight:800}
+@media(max-width:900px){.pc{grid-template-columns:1fr;position:relative;top:auto}.vis{border-left:0;border-top:2px solid var(--line);min-height:300px}.stats4,.why{grid-template-columns:1fr 1fr}.stats4 div{border-bottom:2px solid var(--line)}}
+@media(max-width:520px){.stats4,.why{grid-template-columns:1fr}.stats4 div{border-right:0}}
+/* cta + footer */
+.cta{background:var(--ink);color:#fff;text-align:center}
+.cta h2{font-size:clamp(3.2rem,11vw,9rem);margin-inline:auto;max-width:9ch}
+.cta .sub{margin:0 auto 34px;color:#bdbdb5}
+footer{padding:70px 0 30px;background:var(--lime);border-top:2px solid var(--line)}
+footer h2{font-size:clamp(4rem,15vw,13rem);margin:10px 0}
+footer ul{list-style:none;padding:0;display:flex;gap:26px;flex-wrap:wrap;font-weight:700;margin:26px 0 46px}
+footer .end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:2px solid var(--line);padding-top:20px;padding-bottom:env(safe-area-inset-bottom,0)}
+@media(max-width:900px){
+.hero,.about{grid-template-columns:1fr}
+nav a:nth-child(n+4){display:none}
+.panel{grid-template-columns:auto 1fr}.panel a{grid-column:1/-1;justify-self:start}
+.stoplabel{display:none}
+}
+@media(max-width:520px){.panel .num{font-size:2.4rem}.btn+.btn{margin:12px 0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
+<div id="prog" aria-hidden="true"></div>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="#top">cyberleafy<span class="star">✳</span></a>
+  <nav><a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#stack">Approach</a><a href="#contact">Contact</a></nav>
+</div>
+<div class="ticker mono" aria-hidden="true"><div>
+<span><b>cyberleafy.dev</b></span><span>SOFTWARE DEVELOPER / 2026</span><span>Python</span><span>Flask</span><span>FastAPI</span><span>PostgreSQL</span><span>React Native</span>
+<span><b>cyberleafy.dev</b></span><span>SOFTWARE DEVELOPER / 2026</span><span>Python</span><span>Flask</span><span>FastAPI</span><span>PostgreSQL</span><span>React Native</span>
+<span><b>cyberleafy.dev</b></span><span>SOFTWARE DEVELOPER / 2026</span><span>Python</span><span>Flask</span><span>FastAPI</span><span>PostgreSQL</span><span>React Native</span>
+<span><b>cyberleafy.dev</b></span><span>SOFTWARE DEVELOPER / 2026</span><span>Python</span><span>Flask</span><span>FastAPI</span><span>PostgreSQL</span><span>React Native</span>
+</div></div>
+</header>
 
-  <div class="ruler left" aria-hidden="true"></div>
-  <div class="ruler right" aria-hidden="true"></div>
-  <div id="coord">X 0000 &nbsp; Y 0000</div>
-
-  <header>
-    <div class="wrap">
-      <nav>
-        <div class="logo"><b>J</b>aisuVerse<b>.</b>dev</div>
-        <div class="navlinks">
-          <a href="#projects"><i>01</i><span class="label">Projects</span></a>
-          <a href="#about"><i>02</i><span class="label">About</span></a>
-          <a href="https://github.com/CyberLeafy" target="_blank" rel="noopener"><i>04</i><span
-              class="label">GitHub</span></a>
-          <a href="#contact"><i>05</i><span class="label">Contact</span></a>
-        </div>
-      </nav>
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <!--<div class="badge mono"><i></i>Open to work</div>-->
+    <h1>Hey, I’m Aditya.</h1>
+    <div class="roles"><span class="role" id="role">Software Developer</span><button class="pause" id="pause">Pause roles</button></div>
+    <p class="lead">I build real-world systems, not just demos: backend APIs, databases, mobile apps and open-source tools. Online as @CyberLeafy.</p>
+    <a class="btn" href="#journey">Follow my journey</a><a class="btn dark" href="#projects">See projects</a>
+  </div>
+  <div class="portrait">
+    <span class="sticker mono">Bihar, India</span>
+    <div class="frame">
+      <div class="photo" id="photo">
+        <img id="me" src="photo.jpeg" alt="Portrait of Aditya Jaiswal" onerror="this.parentNode.classList.add('empty')">
+        <label class="emptymsg"><b>Your photo here</b><span>Save it as <code>photo.jpg</code> next to index.html</span><span class="pv">Preview a photo</span><input id="pick" type="file" accept="image/*" hidden></label>
+      </div>
+      <div class="fl a"></div><div class="fl b"></div><div class="fl c"></div>
     </div>
-  </header>
+    <div class="ftabs" id="ftabs" role="group" aria-label="Frame flower"></div>
+    <!--<div class="cap mono"><span>@CyberLeafy</span><span>Aditya Jaiswal</span></div>-->
+  </div>
+</div>
+<div class="big" aria-hidden="true"><div>BUILD ✳ SHIP ✳ LEARN ✳ BUILD ✳ SHIP ✳ LEARN ✳ BUILD ✳ SHIP ✳ LEARN ✳ BUILD ✳ SHIP ✳ LEARN ✳</div></div>
 
-  <section class="hero">
-    <div class="crosshair tl"></div>
-    <div class="crosshair tr"></div>
-    <div class="wrap">
-      <div class="eyebrow"><span class="dot"></span> SYSTEM ONLINE — REV. 2026.07</div>
-      <h1 class="hero-name">aditya<span class="cursor-blink">&nbsp;</span></h1>
-      <p class="hero-sentence">Building software and open-source tools<span class="accent">.</span></p>
+<section id="about"><div class="wrap about" id="aboutwrap">
+  <div>
+    <p class="mono rv" style="--d:0"><span class="star">✳</span> About me</p>
+    <h2 class="rv" style="--d:1">Real problems. Real systems.</h2>
+    <p class="sub rv" style="--d:2">I’m Aditya Jaiswal, a developer focused on backend architecture, APIs, databases and geospatial apps. I care about data integrity, scalability and code that stays maintainable. I’m exploring system design, performance optimization and open source.</p>
+    <p class="quote rv" style="--d:3">“An editor is my canvas, and code is my art.”</p>
+  </div>
+  <div class="facts rv fromr" style="--d:1">
+    <div class="head mono"><span>Profile</span><span>Rev. 2026</span></div>
+    <dl>
+      <div class="r rv fromr" style="--d:3"><dt>Name</dt><dd>Aditya Jaiswal</dd></div>
+      <div class="r rv fromr" style="--d:4"><dt>Handle</dt><dd>@CyberLeafy</dd></div>
+      <div class="r rv fromr" style="--d:5"><dt>Role</dt><dd>Software Developer</dd></div>
+      <div class="r rv fromr" style="--d:6"><dt>Focus</dt><dd>Backend, APIs &amp; dev tools</dd></div>
+      <div class="r rv fromr" style="--d:7"><dt>Based</dt><dd>Bihar, India</dd></div>
+      <div class="r rv fromr" style="--d:8"><dt>Status</dt><dd>Open to work</dd></div>
+    </dl>
+  </div>
+</div></section>
 
-      <div class="hero-meta">
-        <div>
-          <div class="k">Role</div>
-          <div class="v">Software Devloper</div>
-        </div>
-        <div>
-          <div class="k">Focus</div>
-          <div class="v">Systems &amp; Dev Tools</div>
-        </div>
-        <div>
-          <div class="k">Based</div>
-          <div class="v">Bihar, India</div>
-        </div>
-        <div>
-          <div class="k">Status</div>
-          <div class="v">Open to work</div>
-        </div>
-      </div>
+<section class="journey" id="journey" aria-label="My journey, driven by scroll">
+  <div class="stage">
+    <div class="jhead"><p class="mono" style="color:var(--lime)"><span class="star">✳</span> The journey · scroll to travel</p><h2>From first line to shipped products.</h2></div>
+    <div class="map">
+      <svg viewBox="0 0 1000 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path id="route" class="track" d="M40 270 C 200 270, 220 70, 380 90 S 560 290, 680 220 S 860 60, 960 80"/>
+        <path id="trail" class="trail" d="M40 270 C 200 270, 220 70, 380 90 S 560 290, 680 220 S 860 60, 960 80"/>
+        <g id="stops"></g>
+        <g id="marker"><circle class="mark" r="20"/><text class="marktxt">✳</text></g>
+      </svg>
+      <span class="hint mono" id="hint">Keep scrolling ↓</span>
     </div>
-  </section>
-
-  <section id="projects">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Selected Projects</h2>
-        <span class="tag">04 ENTRIES — SORTED BY YEAR</span>
-      </div>
+    <div class="panel" id="panel" aria-live="polite">
+      <div class="num" id="pnum">01</div>
+      <div><h3 id="ptitle"></h3><p id="ptext"></p></div>
+      <a id="plink" href="#" target="_blank" rel="noopener" hidden>Open</a>
     </div>
+  </div>
+</section>
 
-    <div class="projects wrap" style="padding:0;">
-      <div class="project">
-        <div class="project-num">07 / 2026</div>
-        <div class="project-name">STUDY VAULT</div>
-        <p class="project-desc">A personal knowledge vault for notes, ideas, and continuous learning.</p>
-        <div class="project-foot">
-          <div class="project-stack">REACT NATIVE · SQLITE</div>
-          <a class="go" href="https://studyvault-docs.netlify.app/" target="_blank">VIEW →</a>
-        </div>
-      </div>
+<section id="projects" style="padding-bottom:20px"><div class="wrap">
+  <p class="mono"><span class="star">✳</span> Selected work</p>
+  <h2>Not a demo. Not a tutorial.</h2>
+  <p class="sub">Real systems built for real usage. Scroll and the cards stack on top of each other.</p>
+</div>
+<div class="wrap deck" style="margin-top:36px">
+  <article class="pc" style="--i:0"><div class="info"><p class="mono">01 · 07 / 2026</p><h3>StudyVault</h3><p>Offline-first Android app that turns hundreds of scattered study screenshots into a Subjects → Chapters → Sections hierarchy. Share-to-import, zoomable gallery, study timeline, fully private.</p><div class="tags"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>SQLite</span></div><div class="links"><a href="https://studyvault.hellocoder.online/" target="_blank" rel="noopener">Website</a><a class="alt" href="https://studyvault.hellocoder.online/docs/getting-started/installation" target="_blank" rel="noopener">Docs</a><a class="alt" href="https://studyvault.hellocoder.online/download" target="_blank" rel="noopener">Download APK</a><a class="alt" href="https://github.com/CyberLeafy/studyvault-docs" target="_blank" rel="noopener">GitHub</a></div></div>
+    <div class="vis v1" aria-hidden="true"><div class="phone"><div class="h">Physics · Chapter 3</div><div class="tiles" id="tiles"></div><div class="lab"><span>Subjects</span><span>Chapters</span><span>Sections</span></div></div></div></article>
+  <article class="pc" style="--i:1"><div class="info"><p class="mono">02 · 07 / 2026</p><h3>tgclip</h3><p>A lightweight CLI that moves text, code, links and commands from your desktop straight to your phone through Telegram. Clipboard watch mode, interactive shell, built-in doctor diagnostics.</p><div class="tags"><span>Python</span><span>Telegram Bot API</span><span>PyPI</span><span>MIT</span></div><div class="links"><a href="https://tgclip.netlify.app/" target="_blank" rel="noopener">Website</a><a class="alt" href="https://pypi.org/project/tgclip/" target="_blank" rel="noopener">PyPI</a><a class="alt" href="https://github.com/CyberLeafy/tgclip" target="_blank" rel="noopener">GitHub</a></div></div>
+    <div class="vis v2" aria-hidden="true"><div class="term"><div class="dots"><i></i><i></i><i></i></div><div class="tl l1">$ pip install tgclip</div><div class="tl l2">$ tgclip watch</div><div class="tl l3">✓ copied → sent to Telegram</div></div></div></article>
+  <article class="pc" style="--i:2"><div class="info"><p class="mono">03 · 08 / 2025</p><h3>School Management System</h3><p>Full-stack platform for students, teachers and admins: role-based auth, class-wise data isolation, marks and report workflows, and admin approval flows.</p><div class="tags"><span>Flask</span><span>PostgreSQL</span><span>Bootstrap</span></div><div class="links"><a href="https://adityajaiswal7525.pythonanywhere.com/" target="_blank" rel="noopener">Live demo</a></div></div>
+    <div class="vis v3" aria-hidden="true"><div class="dash"><div class="roles2"><span>Admin</span><span>Teacher</span></div><div class="mbars"><i style="--h:60%"></i><i style="--h:85%;animation-delay:.4s"></i><i style="--h:45%;animation-delay:.8s"></i><i style="--h:95%;animation-delay:1.2s"></i><i style="--h:70%;animation-delay:1.6s"></i><i style="--h:55%;animation-delay:2s"></i></div><small><span>Class marks</span><span>Approved ✓</span></small></div></div></article>
+</div></section>
 
-      <div class="project">
-        <div class="project-num">07 / 2026</div>
-        <div class="project-name">TGCLIP</div>
-        <p class="project-desc">Send your clipboard to Telegram instantly from the command line.</p>
-        <div class="project-foot">
-          <div class="project-stack">PYTHON · TELEGRAM BOT</div>
-          <a class="go" href="https://pypi.org/project/tgclip/" target="_blank">VIEW →</a>
-        </div>
-      </div>
+<section id="stack" style="padding-top:60px"><div class="wrap">
+  <p class="mono"><span class="star">✳</span> How I build</p>
+  <h2>From login to database, step by step.</h2>
+  <p class="sub">This is how requests move through the School Management System, and the habits behind every project.</p>
+  <div class="stats4">
+    <div><b>3</b><span>Projects shipped</span></div>
+    <div><b>1</b><span>Package on PyPI</span></div>
+    <div><b>1</b><span>Android app</span></div>
+    <div><b>2</b><span>User roles with isolated data</span></div>
+  </div>
+  <div class="lanes" id="lanes">
+    <div class="lane"><span class="tag mono">Admin</span><span class="node">User</span><span class="arr">→</span><span class="node">Login</span><span class="arr">→</span><span class="node">Admin dashboard</span><span class="arr">→</span><span class="node">Approve &amp; verify · Manage classes</span><span class="arr">→</span><span class="node">PostgreSQL</span></div>
+    <div class="lane"><span class="tag mono">Teacher</span><span class="node">User</span><span class="arr">→</span><span class="node">Login</span><span class="arr">→</span><span class="node">Teacher dashboard</span><span class="arr">→</span><span class="node">Enter marks · Own class only</span><span class="arr">→</span><span class="node">PostgreSQL</span></div>
+  </div>
+  <div class="why">
+    <div><span class="mono">Principle 1</span><h3>Data integrity</h3><p>Records live in PostgreSQL behind role-based access. A teacher can only see and change their own class.</p></div>
+    <div><span class="mono">Principle 2</span><h3>Scalability</h3><p>Backends are built as clear APIs with Flask and FastAPI, so new features plug in without rewrites.</p></div>
+    <div><span class="mono">Principle 3</span><h3>Maintainability</h3><p>Projects ship with docs and install guides: StudyVault has a docs site, tgclip has a website and a PyPI page.</p></div>
+  </div>
+  <div class="explore"><span class="mono">Currently exploring</span><span class="p">System design</span><span class="p">Performance optimization</span><span class="p">Open source</span></div>
+</div></section>
 
-      <div class="project">
-        <div class="project-num">08 / 2025</div>
-        <div class="project-name">SCHOOL MANAGMENT SYSTEM</div>
-        <p class="project-desc">A complete school managment system for students, teachers, and administrators.</p>
-        <div class="project-foot">
-          <div class="project-stack">BOOTSTRAP . FLASK . POSTGRESQL</div>
-          <a class="go" href="https://adityajaiswal7525.pythonanywhere.com/" target="_blank">VIEW →</a>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="cta" id="contact"><div class="wrap">
+  <p class="mono" style="color:var(--lime)">Open for collaboration</p>
+  <h2>Let’s build something real.</h2>
+  <p class="sub">Backend-heavy, real-world projects are my favourite. Tell me what you’re working on.</p>
+</div></section>
+</main>
 
-  <section id="contact">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Links</h2>
-        <span class="tag">DIRECT CHANNELS</span>
-      </div>
+<footer><div class="wrap">
+  <p class="mono">End of the journey / start of something</p>
+  <h2>Say hello.</h2>
+  <ul>
+    <li><a href="mailto:hello.adityajaiswal@gmail.com">Email</a></li>
+    <li><a href="https://github.com/CyberLeafy" target="_blank" rel="noopener">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/adityajaiswal-dev" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://www.youtube.com/@spiderXcode" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://instagram.com/i.adityajaiswal" target="_blank" rel="noopener">Instagram</a></li>
+  </ul>
+  <div class="end mono"><span>© 2026 Aditya Jaiswal · @CyberLeafy</span><a href="#top">Back to top</a></div>
+</div></footer>
 
-      <div class="links">
-        <a class="link-row" href="https://github.com/CyberLeafy" target="_blank" rel="noopener">
-          <div class="link-left">
-            <span class="link-index">01</span>
-            <span class="link-name">GitHub</span>
-            <span class="link-handle">@CyberLeafy</span>
-          </div>
-          <span class="link-arrow">↗</span>
-        </a>
-        <a class="link-row" href="https://www.linkedin.com/in/adityajaiswal-dev/" target="_blank" rel="noopener">
-          <div class="link-left">
-            <span class="link-index">02</span>
-            <span class="link-name">Linkedin</span>
-            <span class="link-handle">@aditya</span>
-          </div>
-          <span class="link-arrow">↗</span>
-        </a>
+<script>
+(function(){
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // rotating roles
+  var roles=["Software Developer","Backend Builder","Open-source Maker","Mobile App Dev"],ri=0,role=document.getElementById("role"),pb=document.getElementById("pause"),on=!reduce;
+  if(reduce)pb.textContent="Play roles";
+  setInterval(function(){if(!on)return;role.style.opacity=0;setTimeout(function(){ri=(ri+1)%roles.length;role.textContent=roles[ri];role.style.opacity=1},250)},2200);
+  pb.onclick=function(){on=!on;pb.textContent=on?"Pause roles":"Play roles"};
 
-      </div>
-    </div>
-  </section>
+  // journey data
+  var M=[
+    {at:0,label:"Start",num:"01",title:"The first line of code",text:"It began with curiosity and an editor. Code became the canvas.",link:null},
+    {at:.2,label:"Backend",num:"02",title:"Learning the backend",text:"Python, Flask, PostgreSQL and REST APIs. Focus on data integrity and clean structure.",link:null},
+    {at:.43,label:"Aug 2025",num:"03",title:"School Management System",text:"Role-based Admin and Teacher access, class-wise data isolation, marks and approval flows. Built with real users and constraints.",link:["https://adityajaiswal7525.pythonanywhere.com/","Live demo"]},
+    {at:.65,label:"Jul 2026",num:"04",title:"tgclip on PyPI",text:"A CLI that sends your clipboard to Telegram instantly. First open-source package shipped.",link:["https://pypi.org/project/tgclip/","View on PyPI"]},
+    {at:.83,label:"Jul 2026",num:"05",title:"StudyVault for Android",text:"An offline-first, privacy-first app that organizes study screenshots into subjects, chapters and sections.",link:["https://studyvault.hellocoder.online/","Open website"]},
+    {at:1,label:"Now",num:"06",title:"Open to what’s next",text:"Exploring system design, performance and open source. Looking for backend-heavy, real-world work.",link:["mailto:hello.adityajaiswal@gmail.com","Say hello"]}
+  ];
+  var sec=document.getElementById("journey"),route=document.getElementById("route"),trail=document.getElementById("trail"),
+      marker=document.getElementById("marker"),stops=document.getElementById("stops"),hint=document.getElementById("hint"),
+      pnum=document.getElementById("pnum"),pt=document.getElementById("ptitle"),px=document.getElementById("ptext"),pl=document.getElementById("plink"),panel=document.getElementById("panel"),
+      len=route.getTotalLength(),ns="http://www.w3.org/2000/svg",els=[],cur=-1;
+  trail.style.strokeDasharray=len;trail.style.strokeDashoffset=len;
+  M.forEach(function(m){
+    var p=route.getPointAtLength(len*m.at),c=document.createElementNS(ns,"circle");
+    c.setAttribute("cx",p.x);c.setAttribute("cy",p.y);c.setAttribute("r",13);c.setAttribute("class","stop");
+    var t=document.createElementNS(ns,"text");t.setAttribute("x",p.x);t.setAttribute("y",p.y+(m.at>.8||m.at===.2?-26:38));t.setAttribute("text-anchor","middle");t.setAttribute("class","stoplabel");t.textContent=m.label;
+    stops.appendChild(c);stops.appendChild(t);els.push([c,t]);
+  });
+  function show(i){
+    if(i===cur)return;cur=i;var m=M[i];panel.style.opacity=.2;
+    setTimeout(function(){pnum.textContent=m.num;pt.textContent=m.title;px.textContent=m.text;
+      if(m.link){pl.href=m.link[0];pl.textContent=m.link[1];pl.hidden=false;pl.target=m.link[0].indexOf("mailto")===0?"_self":"_blank"}else pl.hidden=true;
+      panel.style.opacity=1},reduce?0:150);
+  }
+  function tick(){
+    var r=sec.getBoundingClientRect(),total=sec.offsetHeight-innerHeight;
+    var p=Math.max(0,Math.min(1,-r.top/total));
+    var pt2=route.getPointAtLength(len*p);
+    marker.setAttribute("transform","translate("+pt2.x+","+pt2.y+")");
+    trail.style.strokeDashoffset=len*(1-p);
+    var idx=0;M.forEach(function(m,i){var a=p>=m.at-.005;els[i][0].classList.toggle("on",a);els[i][1].classList.toggle("on",a);if(a)idx=i});
+    show(idx);hint.style.opacity=p>.02?0:1;
+    // global progress bar
+    var h=document.documentElement;document.getElementById("prog").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+  }
+  addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);tick();
 
-  <footer id="about">
-    <div class="wrap" style="padding:0 40px;">
-      <div class="titleblock">
-        <div>
-          <div class="k">Created By</div>
-          <div class="v">Aditya Jaiswal</div>
-        </div>
+  // flowers
+  var NS='<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" stroke="#111" stroke-width="2.5" stroke-linejoin="round">';
+  function ring(n,rx,ry,d,fill,off){var o="";for(var i=0;i<n;i++)o+='<ellipse cx="100" cy="'+(100-d)+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" transform="rotate('+(i*360/n+(off||0))+' 100 100)"/>';return o}
+  function pet(n,sc,fill,off){var o="";for(var i=0;i<n;i++)o+='<path d="M100 100C80 72 84 32 100 10C116 32 120 72 100 100Z" fill="'+fill+'" transform="rotate('+(i*360/n+(off||0))+' 100 100) translate(100 100) scale('+sc+') translate(-100 -100)"/>';return o}
+  var FL={
+    Daisy:NS+ring(14,9,32,50,"#fff")+'<circle cx="100" cy="100" r="17" fill="#ffd21f"/></svg>',
+    Sunflower:NS+ring(22,9,28,58,"#ffbe0b")+ring(22,8,24,50,"#ffd23f",8)+'<circle cx="100" cy="100" r="32" fill="#5a3417"/><circle cx="100" cy="100" r="20" fill="#3c200e"/></svg>',
+    Lotus:NS+pet(8,1,"#ff9ec7")+pet(8,.72,"#ff6fa8",22.5)+pet(8,.42,"#ff4d94")+'<circle cx="100" cy="100" r="8" fill="#ffd21f"/></svg>',
+    Tulip:NS+'<path d="M100 200V120" stroke-width="5" fill="none" stroke="#1f7a3a"/><path d="M100 185C70 175 62 150 66 135C85 145 98 165 100 185Z" fill="#37b24d"/><path d="M100 120C60 112 52 70 66 36C84 52 98 80 100 120Z" fill="#ff5a5f"/><path d="M100 120C140 112 148 70 134 36C116 52 102 80 100 120Z" fill="#ff5a5f"/><path d="M100 124C80 100 80 56 100 24C120 56 120 100 100 124Z" fill="#e02f44"/></svg>',
+    Rose:NS+ring(8,26,38,30,"#e0345c")+ring(6,20,30,19,"#c91f49",20)+ring(5,14,22,10,"#a8153a",10)+'<circle cx="100" cy="100" r="8" fill="#7d0f2b"/></svg>'
+  };
+  var fls=[].slice.call(document.querySelectorAll(".fl")),tabs=document.getElementById("ftabs");
+  function pick(n,btn){fls.forEach(function(e){e.innerHTML=FL[n];e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")});
+    [].forEach.call(tabs.children,function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")})}
+  Object.keys(FL).forEach(function(n,i){var b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed","false");b.onclick=function(){pick(n,b)};tabs.appendChild(b);if(i===0)pick(n,b)});
+  // preview a photo without uploading anything
+  document.getElementById("pick").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;
+    var img=document.getElementById("me");img.onerror=null;img.src=URL.createObjectURL(f);document.getElementById("photo").classList.remove("empty")});
 
-        <div>
-          <div class="k">Role</div>
-          <div class="v">Developer</div>
-        </div>
+  // about + profile reveal, one by one
+  var aw=document.getElementById("aboutwrap");
+  if("IntersectionObserver" in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){aw.classList.add("in");o.disconnect()}},{threshold:.3}).observe(aw)}else aw.classList.add("in");
 
-        <div>
-          <div class="k">Tech Stack</div>
-          <div class="v">REACT • REACT NATIVE • FASTAPI • FLASK</div>
-        </div>
+  // StudyVault tiles
+  var tl=document.getElementById("tiles"),cols=["#d4ff3a","#ffd3e6","#c9e6ff","#ffe9a6","#e2d4ff"];
+  for(var k=0;k<12;k++){var t=document.createElement("i");t.style.cssText="--c:"+cols[k%5]+";--x:"+((k*37%60)-30)+"px;--y:"+((k*53%70)-35)+"px;--r:"+((k*29%50)-25)+"deg;animation-delay:"+(k*.05)+"s";tl.appendChild(t)}
 
-        <div>
-          <div class="k">Version</div>
-          <div class="v">v1.0</div>
-        </div>
+  // project deck: previous card shrinks as the next one covers it
+  var cards=[].slice.call(document.querySelectorAll(".pc"));
+  function deck(){
+    if(innerWidth<=900){cards.forEach(function(c){c.style.transform=""});return}
+    cards.forEach(function(c,i){var n=cards[i+1];if(!n)return;
+      var d=n.getBoundingClientRect().top-(86+(i+1)*22),p=Math.max(0,Math.min(1,1-d/(innerHeight*.55)));
+      c.style.transform="scale("+(1-p*.07)+")";c.style.filter="brightness("+(1-p*.12)+")"})
+  }
+  addEventListener("scroll",deck,{passive:true});addEventListener("resize",deck);deck();
 
-        <div>
-          <div class="k">Last Updated</div>
-          <div class="v">July 2026</div>
-        </div>
-
-        <div>
-          <div class="k">Availability</div>
-          <div class="v">Open for work</div>
-        </div>
-      </div>
-
-      <div class="footbar">
-        <span>© 2026 ADITYA • CRAFTED WITH ❤️ AND CLEAN CODE.</span>
-        <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">BACK TO TOP ↑</a>
-      </div>
-    </div>
-  </footer>
-  <script src="./main.js"></script>
+  // architecture flow highlight
+  var lanes=[].slice.call(document.querySelectorAll(".lane")),step=0,lane=0;
+  function lit(){lanes.forEach(function(l,li){[].forEach.call(l.querySelectorAll(".node"),function(n,ni){n.classList.toggle("on",reduce||(li===lane&&ni<=step))})})}
+  lit();
+  if(!reduce)setInterval(function(){step++;if(step>4){step=0;lane=(lane+1)%lanes.length}lit()},900);
+})();
+</script>
 </body>
-
 </html>
